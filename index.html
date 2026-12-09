@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>My_Finance</title>
 <meta name="description" content="수입, 지출, 자산, 대출을 한곳에서 기록하는 개인 가계부">
-<meta name="theme-color" content="#E8F0FC" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#050B18" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1318" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="My_Finance">
@@ -21,42 +21,43 @@
 <style>
 :root {
   /* 레이아웃: iOS 설정 앱 느낌. 큰 제목, 둥근 그룹 카드, 하단 탭 바 */
-  --bg: #E8F0FC;
-  --surface: #FFFFFF;
-  --fill: #EEF3FB;
-  --tint: #EAF2FF;
-  --ink: #0B3A8F;
-  --line: rgba(30, 60, 120, 0.14);
-  --fg: #0A1A33;
-  --muted: rgba(30, 50, 90, 0.62);
-  --accent: #007AFF;
+  --bg: #FFFFFF;
+  --surface: #F5F7FA;
+  --fill: #FFFFFF;
+  --track: #E3E8EF;
+  --tint: #FFFFFF;
+  --ink: #1F3556;
+  --line: rgba(30, 50, 80, 0.12);
+  --fg: #1B2430;
+  --muted: rgba(40, 55, 80, 0.62);
+  --accent: #3D6FA8;
   --on-accent: #FFFFFF;
-  --accent-soft: rgba(0, 122, 255, 0.12);
-  --income: #0A63E8;
-  --expense: #FF3B30;
-  --warn: #B26A00;
-  --bar: rgba(244, 248, 255, 0.88);
-  --seg: rgba(30, 80, 170, 0.1);
+  --accent-soft: rgba(61, 111, 168, 0.1);
+  --income: #2A8574;
+  --expense: #5F6E85;
+  --warn: #8A5A00;
+  --bar: rgba(255, 255, 255, 0.9);
+  --seg: rgba(60, 80, 120, 0.1);
   --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
   --font-num: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
   --r: 12px;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #050B18; --surface: #0F1B31; --fill: #182A47; --tint: #12294D; --ink: #A9CCFF; --line: rgba(120, 160, 230, 0.2);
-    --fg: #F1F6FF; --muted: rgba(200, 220, 255, 0.62);
-    --accent: #0A84FF; --on-accent: #FFFFFF; --accent-soft: rgba(10, 132, 255, 0.2);
-    --income: #5AA9FF; --expense: #FF453A; --warn: #FFB340;
-    --bar: rgba(10, 20, 40, 0.88); --seg: rgba(120, 160, 230, 0.2);
+    --bg: #0F1318; --surface: #181D25; --fill: #232A35; --track: #2B3340; --tint: #1F2630; --ink: #C9D6EA; --line: rgba(150, 170, 200, 0.18);
+    --fg: #EEF2F8; --muted: rgba(210, 222, 240, 0.62);
+    --accent: #7FA6D6; --on-accent: #0B1220; --accent-soft: rgba(127, 166, 214, 0.16);
+    --income: #5FBFA9; --expense: #A5B2C6; --warn: #E0B05A;
+    --bar: rgba(15, 19, 24, 0.9); --seg: rgba(150, 170, 200, 0.18);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #050B18; --surface: #0F1B31; --fill: #182A47; --tint: #12294D; --ink: #A9CCFF; --line: rgba(120, 160, 230, 0.2);
-  --fg: #F1F6FF; --muted: rgba(200, 220, 255, 0.62);
-  --accent: #0A84FF; --on-accent: #FFFFFF; --accent-soft: rgba(10, 132, 255, 0.2);
-  --income: #5AA9FF; --expense: #FF453A; --warn: #FFB340;
-  --bar: rgba(10, 20, 40, 0.88); --seg: rgba(120, 160, 230, 0.2);
+  --bg: #0F1318; --surface: #181D25; --fill: #232A35; --track: #2B3340; --tint: #1F2630; --ink: #C9D6EA; --line: rgba(150, 170, 200, 0.18);
+  --fg: #EEF2F8; --muted: rgba(210, 222, 240, 0.62);
+  --accent: #7FA6D6; --on-accent: #0B1220; --accent-soft: rgba(127, 166, 214, 0.16);
+  --income: #5FBFA9; --expense: #A5B2C6; --warn: #E0B05A;
+  --bar: rgba(15, 19, 24, 0.9); --seg: rgba(150, 170, 200, 0.18);
   color-scheme: dark;
 }
 
@@ -166,34 +167,40 @@ select { background-image: linear-gradient(45deg, transparent 50%, var(--muted) 
 .loan-res.warn { color: var(--warn); }
 
 
-/* 블루 포인트 */
+/* 차분한 톤 */
 h2 { color: var(--ink); }
-.hero { position: relative; overflow: hidden; padding: 20px 20px 18px; border-radius: 20px; color: #FFFFFF; background: linear-gradient(140deg, #3B8CFF 0%, #0A5BE0 55%, #0841B0 100%); box-shadow: 0 8px 24px -10px rgba(10, 91, 224, 0.55); }
-.hero::after { content: ""; position: absolute; width: 220px; height: 220px; right: -70px; top: -90px; border-radius: 50%; background: rgba(255, 255, 255, 0.12); pointer-events: none; }
-.hero .k, .hero .sub { color: rgba(255, 255, 255, 0.82); }
+.surface { box-shadow: none; }
+.hero { position: relative; overflow: hidden; padding: 20px 20px 18px; border-radius: 20px; color: #FFFFFF; background: linear-gradient(140deg, #35527F 0%, #243D63 100%); box-shadow: none; }
+.hero::after { content: ""; position: absolute; width: 220px; height: 220px; right: -70px; top: -90px; border-radius: 50%; background: rgba(255, 255, 255, 0.07); pointer-events: none; }
+.hero .k, .hero .sub { color: rgba(255, 255, 255, 0.8); }
 .hero .big { color: #FFFFFF; }
-.hero .neg { color: #FFD3CE; }
+.hero .neg { color: #FFE0B2; }
 .stats { gap: 8px; }
 .stat, .stat:first-child { padding: 10px 12px; border-left: 0; background: var(--tint); border-radius: 12px; }
-.stat .k { color: var(--ink); opacity: .85; }
-.track { background: var(--tint); }
-.track b { background: linear-gradient(90deg, #5AA9FF, #0A63E8); }
-.primary { background: linear-gradient(180deg, #2F86FF, #0A63E8); }
-.icon-btn { background: var(--surface); box-shadow: 0 1px 2px rgba(20, 60, 140, 0.12); }
-.seg button[aria-pressed="true"] { color: var(--accent); }
-.tabs button[aria-current="page"] { color: var(--accent); }
+.stat .k { color: var(--muted); opacity: 1; }
+.track { background: var(--track); }
+.track b { background: var(--accent); }
+.primary { background: var(--accent); }
+.icon-btn { background: var(--surface); box-shadow: none; }
+.seg button[aria-pressed="true"] { background: var(--fill); color: var(--fg); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12); }
 .banner { background: var(--accent-soft); color: var(--ink); }
-.group h3 { color: var(--ink); opacity: .8; }
-svg .bar-inc { fill: #2F86FF; }
-svg .bar-exp { fill: #FF8A7A; }
-.legend .li { background: #2F86FF; }
-.legend .le { background: #FF8A7A; }
-.surface { box-shadow: 0 1px 2px rgba(20, 60, 140, 0.06); }
+.group h3 { color: var(--muted); opacity: 1; }
+.err { color: var(--warn); }
+.link.armed { color: var(--warn); }
+svg .bar-inc { fill: #3E9484; }
+svg .bar-exp { fill: #A9B5C6; }
+.legend .li { background: #3E9484; }
+.legend .le { background: #A9B5C6; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .hero { background: linear-gradient(140deg, #1F6FE0 0%, #0A4AC0 55%, #062F86 100%); box-shadow: none; }
-  :root:not([data-theme="light"]) .primary { background: linear-gradient(180deg, #2F86FF, #0A63E8); }
+  :root:not([data-theme="light"]) .hero { background: linear-gradient(140deg, #2D4A78 0%, #1B2F50 100%); }
+  :root:not([data-theme="light"]) svg .bar-inc, :root:not([data-theme="light"]) .legend .li { fill: #5FBFA9; background: #5FBFA9; }
+  :root:not([data-theme="light"]) svg .bar-exp, :root:not([data-theme="light"]) .legend .le { fill: #5E6B80; background: #5E6B80; }
 }
-:root[data-theme="dark"] .hero { background: linear-gradient(140deg, #1F6FE0 0%, #0A4AC0 55%, #062F86 100%); box-shadow: none; }
+:root[data-theme="dark"] .hero { background: linear-gradient(140deg, #2D4A78 0%, #1B2F50 100%); }
+:root[data-theme="dark"] svg .bar-inc { fill: #5FBFA9; }
+:root[data-theme="dark"] .legend .li { background: #5FBFA9; }
+:root[data-theme="dark"] svg .bar-exp { fill: #5E6B80; }
+:root[data-theme="dark"] .legend .le { background: #5E6B80; }
 
 @media (prefers-reduced-motion: no-preference) {
   .tabs button, .primary, .icon-btn { transition: color .15s, opacity .15s; }
